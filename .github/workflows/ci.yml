@@ -38,3 +38,13 @@ jobs:
       - name: Remove test container
         if: always()
         run: docker rm -f test_app || true
+
+  ansible-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Run Ansible Lint
+        uses: ansible/ansible-lint-action@v6
+        with:
+          path: "ansible_iac/setup_env.yml"
